@@ -25,6 +25,7 @@ in
     environment.systemPackages = with pkgs; [
       protonup-qt
       mangohud
+      inputs.millennium.packages.x86_64-linux.millennium-steam
     ];
   };
 }

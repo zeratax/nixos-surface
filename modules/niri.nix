@@ -12,6 +12,8 @@
     package = pkgs.niri-unstable;
   };
 
+
+
   # ===========================================================================
   # ENVIRONMENT
   # ===========================================================================
@@ -19,6 +21,7 @@
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     QT_QPA_PLATFORM = "wayland";
+    QT_QPA_PLATFORMTHEME = "qt6ct";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     GDK_BACKEND = "wayland,x11";
     MOZ_ENABLE_WAYLAND = "1";
@@ -29,15 +32,9 @@
   # PACKAGES (niri-specific tools not provided by Plasma)
   # ===========================================================================
 
-  # Mako: install the binary but NOT its D-Bus service file.
-  # This prevents mako from being D-Bus-activated in Plasma.
-  # Niri's config should spawn mako explicitly via spawn-at-startup.
   environment.systemPackages = with pkgs; [
-    (pkgs.runCommand "mako-no-dbus" { } ''
-      mkdir -p $out/bin
-      ln -s ${pkgs.mako}/bin/mako $out/bin/mako
-      ln -s ${pkgs.mako}/bin/makoctl $out/bin/makoctl
-    '')
+    # Xwayland (for Steam, etc.)
+    xwayland-satellite-unstable
 
     # Shell & bar
     quickshell
@@ -60,6 +57,10 @@
     networkmanagerapplet
     blueman
     pavucontrol
+
+    # GTK theming
+    adw-gtk3
+    nwg-look
 
     # Qt theming (for niri session)
     qt6Packages.qt6ct

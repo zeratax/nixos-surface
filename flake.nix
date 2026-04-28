@@ -24,9 +24,13 @@
 
     chaotic-nyx.url = "github:siryoussef/nyx";
 
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, ... }@inputs:
     let
       system = "x86_64-linux";
 
