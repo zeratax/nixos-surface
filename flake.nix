@@ -28,9 +28,14 @@
       url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    littlesnitch-linux = {
+      url = "path:/home/jonaa/git/littlesnitch-linux-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, littlesnitch-linux, ... }@inputs:
     let
       system = "x86_64-linux";
 
@@ -45,6 +50,7 @@
             (final: prev: { unstable = pkgs-unstable; })
             niri.overlays.niri
             quickshell.overlays.default
+            littlesnitch-linux.overlays.default
           ];
         })
 
@@ -77,6 +83,8 @@
           specialArgs = { inherit inputs; };
           modules = commonModules ++ [
             niri.nixosModules.niri
+            "${littlesnitch-linux}/modules/littlesnitch.nix"
+            { services.littlesnitch.enable = true; }
             ./modules/plasma.nix
             ./modules/niri.nix
             { modules.gaming.enable = true; }
