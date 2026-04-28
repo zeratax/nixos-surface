@@ -1,0 +1,91 @@
+{
+  description = "NixOS configuration for Microsoft Surface Pro 8";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    quickshell = {
+      url = "github:outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    chaotic-nyx.url = "github:siryoussef/nyx";
+
+  };
+
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, ... }@inputs:
+    let
+      system = "x86_64-linux";
+
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+
+      commonModules = [
+        ({ config, pkgs, ... }: {
+          nixpkgs.overlays = [
+            (final: prev: { unstable = pkgs-unstable; })
+            niri.overlays.niri
+            quickshell.overlays.default
+          ];
+        })
+
+        # Use Limine module from unstable for secureBoot.autoEnrollKeys/autoGenerateKeys
+        ({ ... }: {
+          disabledModules = [ "system/boot/loader/limine/limine.nix" ];
+          imports = [ "${nixpkgs-unstable}/nixos/modules/system/boot/loader/limine/limine.nix" ];
+        })
+
+        # Use plasma-login-manager module from unstable
+        ({ ... }: {
+          disabledModules = [ "services/display-managers/plasma-login-manager.nix" ];
+          imports = [ "${nixpkgs-unstable}/nixos/modules/services/display-managers/plasma-login-manager.nix" ];
+        })
+
+        disko.nixosModules.disko
+        nixos-hardware.nixosModules.microsoft-surface-pro-intel
+
+        ./disko.nix
+        ./hardware-configuration.nix
+        ./modules/base.nix
+        ./modules/gaming.nix
+      ];
+    in
+    {
+      nixosConfigurations = {
+        # Plasma 6 + Niri — pick session at login
+        surface = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = commonModules ++ [
+            niri.nixosModules.niri
+            ./modules/plasma.nix
+            ./modules/niri.nix
+            { modules.gaming.enable = true; }
+          ];
+        };
+      };
+
+      # Dev shell
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {
+        packages = with nixpkgs.legacyPackages.${system}; [
+          nixpkgs-fmt
+          nil
+        ];
+      };
+    };
+}
