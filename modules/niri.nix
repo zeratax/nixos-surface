@@ -39,48 +39,14 @@
     # Shell & bar
     quickshell
 
-    # Launchers
-    fuzzel
-    wofi
-
-    # Screen utilities
-    grim
-    slurp
-    swappy
-    wl-clipboard
-
-    # Terminal
-    foot
-    kitty
-
-    # System tray & utilities
-    networkmanagerapplet
-    blueman
-    pavucontrol
-
     # GTK theming
     adw-gtk3
     nwg-look
 
-    # Qt theming (for niri session)
+    # Qt (system-wide libs)
     qt6Packages.qt6ct
     qt6.qtwayland
-    qt6.qtwebsockets # hassio plugin
-
-    # Wallpaper
-    swaybg
-
-    # Lock screen
-    swaylock-effects
-
-    # Idle daemon
-    swayidle
-
-    # Image viewer
-    imv
-
-    # PDF viewer
-    zathura
+    qt6.qtwebsockets
   ];
 
   # ===========================================================================
@@ -106,6 +72,9 @@
     ];
     config.niri = {
       default = [ "gnome" "gtk" ];
+      # gnome.portal advertises FileChooser but only serves it under GNOME Shell.
+      # Route it to the KDE backend so Dolphin's SMB / KIO setup is reused.
+      "org.freedesktop.impl.portal.FileChooser" = "kde";
     };
   };
 }
