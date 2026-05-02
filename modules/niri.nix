@@ -65,6 +65,7 @@
     # Qt theming (for niri session)
     qt6Packages.qt6ct
     qt6.qtwayland
+    qt6.qtwebsockets # hassio plugin
 
     # Wallpaper
     swaybg
