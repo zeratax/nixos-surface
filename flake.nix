@@ -33,9 +33,14 @@
       url = "path:/home/jonaa/git/littlesnitch-linux-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, littlesnitch-linux, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, littlesnitch-linux, sops-nix, ... }@inputs:
     let
       system = "x86_64-linux";
 
@@ -68,11 +73,14 @@
 
         disko.nixosModules.disko
         nixos-hardware.nixosModules.microsoft-surface-pro-intel
+        sops-nix.nixosModules.sops
 
         ./disko.nix
         ./hardware-configuration.nix
         ./modules/base.nix
         ./modules/gaming.nix
+        ./modules/sops.nix
+        ./modules/smb.nix
       ];
     in
     {

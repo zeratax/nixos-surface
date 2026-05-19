@@ -1,0 +1,7 @@
+keys:
+  - &surface_jonaa age18uvwwzlnhlts8rc2q3p57da3sh8fjpg3ur7ltjn8wtxem0mu5f5sjtwxdc
+
+creation_rules:
+  - path_regex: secrets/.+$
+    age:
+      - *surface_jonaa
