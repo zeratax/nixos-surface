@@ -225,14 +225,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1777417435,
-        "narHash": "sha256-s8gpSMSW1sUqvHMGmeIQzHJ+bQk6MjRBK+6tuspHCIc=",
-        "path": "/home/jonaa/git/littlesnitch-linux-flake",
-        "type": "path"
+        "lastModified": 1783951778,
+        "narHash": "sha256-WbLv9cZDTdyjfo4dmRI6HQI6giH+3iRZ5UESirM87Vk=",
+        "owner": "noblepayne",
+        "repo": "littlesnitch-linux-flake",
+        "rev": "d337d3f5b6f992bc70a273011ed1d8ba4c256580",
+        "type": "github"
       },
       "original": {
-        "path": "/home/jonaa/git/littlesnitch-linux-flake",
-        "type": "path"
+        "owner": "noblepayne",
+        "repo": "littlesnitch-linux-flake",
+        "type": "github"
       }
     },
     "luajit-src": {

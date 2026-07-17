@@ -30,7 +30,7 @@
     };
 
     littlesnitch-linux = {
-      url = "path:/home/jonaa/git/littlesnitch-linux-flake";
+      url = "github:noblepayne/littlesnitch-linux-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
