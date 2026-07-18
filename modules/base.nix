@@ -59,6 +59,19 @@
     plymouth.enable = true;
 
     tmp.useTmpfs = false;
+
+    # The nixos-hardware Surface-patched kernel (linux-6.18.13) fails to build its
+    # Rust support under 26.05's rustc 1.95.0: "error loading target specification:
+    # custom targets are unstable and require -Zunstable-options" (rust-lang/rust#151729
+    # — rustc changed custom-target loading; this older kernel's Rust support predates
+    # it). Kernel Rust is optional and unused here, so disable it to unblock the build.
+    kernelPatches = [
+      {
+        name = "disable-kernel-rust";
+        patch = null;
+        structuredExtraConfig.RUST = lib.mkForce lib.kernel.no;
+      }
+    ];
   };
 
   # ===========================================================================
