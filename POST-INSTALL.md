@@ -69,11 +69,27 @@ sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7 /dev/
 
 ## Apply dotfiles
 ```bash
-nix run home-manager -- switch --flake github:zeratax/dotfiles#zeratax@surface
+nix run home-manager -- switch --flake github:zeratax/dotfiles#jonaa@surface
 ```
 
+## Determinate Nix + FlakeHub Cache
+
+Determinate Nix is enabled via `inputs.determinate.nixosModules.default` in
+`flake.nix`. It replaces the Nix CLI/daemon with Determinate's distribution and
+manages `/etc/nix/nix.conf`; our `nix.settings` from `modules/base.nix` are
+written to `/etc/nix/nix.custom.conf` and included from there.
+
+FlakeHub Cache ships with Determinate Nix. Authenticate the machine once so it
+can pull (and, with a token, push) from the cache:
+```bash
+sudo determinate-nixd login
+```
+CI pushes to FlakeHub Cache automatically via GitHub OIDC — see
+`.github/workflows/ci.yml` (Determinate CI, cache-only).
+
 ## Nixpkgs version
-This install uses nixos-25.05. The original repo was pinned to 24.11.
+This install tracks nixos-26.05 (stable) with `nixpkgs-unstable` available via
+the `unstable` overlay. The original repo was pinned to 24.11.
 
 ## Fixes applied during install
 See `install-fixes.patch` for the full diff. Summary:

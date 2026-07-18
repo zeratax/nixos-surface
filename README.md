@@ -8,8 +8,7 @@ Home-manager is managed separately via [dotfiles](https://github.com/zeratax/dot
 
 | Config | Command | Description |
 |--------|---------|-------------|
-| `surface` | `nixos-rebuild switch --flake .#surface` | KDE Plasma 6 Wayland + SDDM |
-| `surface-niri` | `nixos-rebuild switch --flake .#surface-niri` | Niri + Quickshell + greetd |
+| `surface` | `nixos-rebuild switch --flake .#surface` | KDE Plasma 6 + Niri — pick the session at login |
 
 ## Structure
 
@@ -20,6 +19,9 @@ Home-manager is managed separately via [dotfiles](https://github.com/zeratax/dot
 ├── hardware-configuration.nix
 └── modules/
     ├── base.nix              # Shared: boot, hardware, nix, audio
+    ├── gaming.nix            # Steam / gaming stack (opt-in)
+    ├── smb.nix               # SMB / storagebox mounts
+    ├── sops.nix              # sops-nix secrets
     ├── plasma.nix            # KDE Plasma 6
     └── niri.nix              # Niri compositor + Quickshell
 ```
@@ -32,7 +34,8 @@ Home-manager is managed separately via [dotfiles](https://github.com/zeratax/dot
 - Intel graphics, Bluetooth, PipeWire
 
 **System**
-- systemd-boot, Plymouth
+- Limine bootloader with Secure Boot, Plymouth
+- [Determinate Nix](https://docs.determinate.systems/) + FlakeHub Cache
 - Automatic garbage collection (weekly)
 - Disko btrfs subvolumes (@root, @home, @nix, @persist, @log, @swap)
 
@@ -81,8 +84,11 @@ sudo nixos-install --flake .#surface-niri
 ### 6. Reboot & Apply Dotfiles
 ```bash
 # After reboot, apply home-manager from dotfiles
-nix run home-manager -- switch --flake github:zeratax/dotfiles#zeratax@surface
+nix run home-manager -- switch --flake github:zeratax/dotfiles#jonaa@surface
 ```
+
+See [`POST-INSTALL.md`](./POST-INSTALL.md) for Secure Boot, TPM2 LUKS unlock,
+and authenticating FlakeHub Cache (`sudo determinate-nixd login`).
 
 ## User Config
 

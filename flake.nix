@@ -38,6 +38,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Determinate Nix: downstream Nix distribution + determinate-nixd daemon,
+    # with FlakeHub Cache built in (auth via `sudo determinate-nixd login`).
+    # Intentionally NOT `follows`-ing nixpkgs — Determinate warns that doing so
+    # causes cache misses for artifacts otherwise served from FlakeHub Cache.
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, littlesnitch-linux, sops-nix, ... }@inputs:
@@ -74,6 +80,13 @@
         disko.nixosModules.disko
         nixos-hardware.nixosModules.microsoft-surface-pro-intel
         sops-nix.nixosModules.sops
+
+        # Determinate Nix. Keeps the standard NixOS `nix` module working: the
+        # generated nix.conf (our nix.settings below) is redirected to
+        # /etc/nix/nix.custom.conf and included by the determinate-nixd-managed
+        # /etc/nix/nix.conf. FlakeHub Cache is enabled once authenticated with
+        # `sudo determinate-nixd login`.
+        inputs.determinate.nixosModules.default
 
         ./disko.nix
         ./hardware-configuration.nix
