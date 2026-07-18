@@ -105,7 +105,17 @@
           modules = commonModules ++ [
             niri.nixosModules.niri
             "${littlesnitch-linux}/modules/littlesnitch.nix"
-            { services.littlesnitch.enable = true; }
+            ({ config, lib, ... }: {
+              services.littlesnitch.enable = true;
+              # Upstream 1.1.0 runs the daemon with `--use-cap-sys-admin`, which then applies
+              # an internal capability sandbox (a self-capset) that fails with EPERM under
+              # systemd's hardening (NoNewPrivileges etc.) — the daemon dies at "raising
+              # startup capabilities". Skip that sandbox; systemd's CapabilityBoundingSet
+              # still confines it. (Verified: with `--no-capability-sandbox` the daemon
+              # clears the capset step and proceeds to load its eBPF program.)
+              systemd.services.littlesnitch.serviceConfig.ExecStart = lib.mkForce
+                "${config.services.littlesnitch.package}/bin/littlesnitch --daemon --use-cap-sys-admin --no-capability-sandbox";
+            })
             ./modules/plasma.nix
             ./modules/niri.nix
             { modules.gaming.enable = true; }
