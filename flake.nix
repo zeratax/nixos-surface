@@ -26,7 +26,9 @@
 
     millennium = {
       url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      # Do NOT follow our nixpkgs: millennium pins a specific nixpkgs commit
+      # because its bun dependency FOD hash is sensitive to the bun version.
+      # Overriding it makes the FOD hash mismatch on any clean build (e.g. CI).
     };
 
     littlesnitch-linux = {
