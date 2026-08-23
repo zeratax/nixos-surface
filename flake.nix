@@ -90,6 +90,7 @@
         ./disko.nix
         ./hardware-configuration.nix
         ./modules/base.nix
+        ./modules/sp8-cameras.nix
         ./modules/gaming.nix
         ./modules/sops.nix
         ./modules/smb.nix

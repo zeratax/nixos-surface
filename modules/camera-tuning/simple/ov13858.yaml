@@ -1,0 +1,61 @@
+%YAML 1.1
+---
+# Surface Pro 8 ov13858 tuning for libcamera's soft ISP (simple pipeline), verbatim
+# (minus comments) from fildunsky/linux-surface-pro8-cameras tuning/ov13858.yaml
+# @ d72d7ec (MIT): factory calibration from the MS driver package .aiqb,
+# measured on the author's SP8 unit. Requires the patched libcamera and the
+# zero-pedestal ov13858 driver from ../../sp8-cameras.nix (blackLevel: 0,
+# Bayesian Awb over colourGains).
+version: 1
+algorithms:
+  - BlackLevel:
+      blackLevel: 0
+  - Awb:
+      colourGains:
+        - ct: 3105
+          gains: [ 0.9817, 2.1377 ]
+        - ct: 3470
+          gains: [ 1.1406, 2.0925 ]
+        - ct: 4486
+          gains: [ 1.4388, 1.6975 ]
+        - ct: 5865
+          gains: [ 1.7132, 1.4049 ]
+        - ct: 6863
+          gains: [ 1.9524, 1.3002 ]
+      priors:
+        - lux: 0
+          ct: [ 3105, 3470, 4486, 5865, 6863 ]
+          probability: [ 1.0, 1.0, 1.0, 1.0, 1.0 ]
+      AwbMode:
+        AwbAuto:
+          lo: 3105
+          hi: 6863
+  - Ccm:
+      ccms:
+        - ct: 3105
+          ccm: [   1.7629,  -0.5693,  -0.1936,
+                  -0.4249,   1.9627,  -0.5378,
+                  -0.5866,  -1.9850,   3.5715 ]
+        - ct: 3470
+          ccm: [   1.9531,  -0.9530,  -0.0001,
+                  -0.3551,   1.7226,  -0.3675,
+                  -0.2652,  -1.4782,   2.7434 ]
+        - ct: 3517
+          ccm: [   1.8272,  -0.7111,  -0.1161,
+                  -0.3449,   1.8779,  -0.5330,
+                  -0.2949,  -1.6501,   2.9449 ]
+        - ct: 4486
+          ccm: [   2.1206,  -1.1331,   0.0125,
+                  -0.3294,   1.7928,  -0.4634,
+                  -0.1663,  -1.0385,   2.2048 ]
+        - ct: 5865
+          ccm: [   1.9775,  -0.8734,  -0.1041,
+                  -0.2989,   2.0270,  -0.7282,
+                  -0.1307,  -1.0079,   2.1386 ]
+        - ct: 6863
+          ccm: [   2.2659,  -1.2426,  -0.0233,
+                  -0.2405,   1.9141,  -0.6736,
+                  -0.1005,  -0.7925,   1.8930 ]
+  - Adjust:
+  - Agc:
+...

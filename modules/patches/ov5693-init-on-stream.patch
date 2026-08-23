@@ -1,0 +1,21 @@
+--- a/driver-ov5693/ov5693.c	2026-09-26 03:30:25.470759458 +0200
++++ b/driver-ov5693/ov5693.c	2026-09-26 03:30:25.482932961 +0200
+@@ -1120,6 +1120,18 @@
+ 			return ret;
+ 
+ 		mutex_lock(&ov5693->lock);
++		/*
++		 * Program the currently selected mode on every stream start. Upstream
++		 * only does this from runtime resume, so with power/control=on (which
++		 * the Surface Pro 8 needs) set_fmt changes never reach the sensor and
++		 * the IPU6 CSI-2 receiver sees frame sync errors.
++		 */
++		ret = ov5693_sensor_init(ov5693);
++		if (ret) {
++			mutex_unlock(&ov5693->lock);
++			goto err_power_down;
++		}
++
+ 		ret = __v4l2_ctrl_handler_setup(&ov5693->ctrls.handler);
+ 		if (ret) {
+ 			mutex_unlock(&ov5693->lock);

@@ -83,9 +83,17 @@
     enable32Bit = true;
   };
 
-  # Surface Pro 8 cameras: only rear (ov13858) works via libcamera
-  # Front (ov5693) and IR (VD55G0) not yet supported on IPU6
-  # See: https://github.com/linux-surface/linux-surface/issues/91
+  # Surface Pro 8 cameras via libcamera (simple pipeline + soft ISP):
+  # - rear (ov13858) streams, but no autofocus: the kernel logs
+  #   "OVTID858:00: Unknown VCM type 17", so no lens driver is bound
+  # - front (ov5693) streams only if runtime PM is off before first open
+  #   (udev rule in sp8-cameras.nix)
+  # - IR (VD55G0) unsupported
+  # See: https://github.com/linux-surface/linux-surface/discussions/1354
+  #
+  # Per-sensor soft-ISP tuning (colour matrices); without it libcamera falls
+  # back to uncalibrated.yaml. libcamera looks up <path>/simple/<sensor>.yaml.
+  environment.sessionVariables.LIBCAMERA_IPA_CONFIG_PATH = "${./camera-tuning}";
   services.pipewire.wireplumber.extraConfig."10-libcamera" = {
     "wireplumber.profiles" = {
       main = {
