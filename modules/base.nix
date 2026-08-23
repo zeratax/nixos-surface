@@ -224,9 +224,18 @@
 
   users.users.jonaa = {
     isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager" "video" "input"];
+    extraGroups = ["wheel" "networkmanager" "video" "input" "dialout"];
     initialPassword = "changeme";
   };
+
+  # Keep ModemManager from probing USB-serial adapters used for MCU
+  # flashing -- its AT-command probes break the ESP32 bootloader handshake.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ENV{ID_MM_DEVICE_IGNORE}="1"
+    SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ENV{ID_MM_DEVICE_IGNORE}="1"
+    SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ENV{ID_MM_DEVICE_IGNORE}="1"
+    SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ENV{ID_MM_DEVICE_IGNORE}="1"
+  '';
 
   # ===========================================================================
   # FONTS
