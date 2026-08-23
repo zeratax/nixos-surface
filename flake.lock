@@ -215,26 +215,6 @@
         "type": "github"
       }
     },
-    "littlesnitch-linux": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1783951778,
-        "narHash": "sha256-WbLv9cZDTdyjfo4dmRI6HQI6giH+3iRZ5UESirM87Vk=",
-        "owner": "noblepayne",
-        "repo": "littlesnitch-linux-flake",
-        "rev": "d337d3f5b6f992bc70a273011ed1d8ba4c256580",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noblepayne",
-        "repo": "littlesnitch-linux-flake",
-        "type": "github"
-      }
-    },
     "millennium": {
       "inputs": {
         "millennium-src": "millennium-src",
@@ -561,7 +541,6 @@
         "chaotic-nyx": "chaotic-nyx",
         "determinate": "determinate",
         "disko": "disko",
-        "littlesnitch-linux": "littlesnitch-linux",
         "millennium": "millennium",
         "niri": "niri",
         "nixos-hardware": "nixos-hardware",

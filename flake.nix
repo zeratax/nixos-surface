@@ -34,11 +34,6 @@
       # Overriding it makes the FOD hash mismatch on any clean build (e.g. CI).
     };
 
-    littlesnitch-linux = {
-      url = "github:noblepayne/littlesnitch-linux-flake";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -51,7 +46,7 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, littlesnitch-linux, sops-nix, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-hardware, disko, niri, quickshell, chaotic-nyx, millennium, sops-nix, ... }@inputs:
     let
       system = "x86_64-linux";
 
@@ -66,7 +61,6 @@
             (final: prev: { unstable = pkgs-unstable; })
             niri.overlays.niri
             quickshell.overlays.default
-            littlesnitch-linux.overlays.default
           ];
         })
 
@@ -109,18 +103,6 @@
           specialArgs = { inherit inputs; };
           modules = commonModules ++ [
             niri.nixosModules.niri
-            "${littlesnitch-linux}/modules/littlesnitch.nix"
-            ({ config, lib, ... }: {
-              services.littlesnitch.enable = true;
-              # Upstream 1.1.0 runs the daemon with `--use-cap-sys-admin`, which then applies
-              # an internal capability sandbox (a self-capset) that fails with EPERM under
-              # systemd's hardening (NoNewPrivileges etc.) — the daemon dies at "raising
-              # startup capabilities". Skip that sandbox; systemd's CapabilityBoundingSet
-              # still confines it. (Verified: with `--no-capability-sandbox` the daemon
-              # clears the capset step and proceeds to load its eBPF program.)
-              systemd.services.littlesnitch.serviceConfig.ExecStart = lib.mkForce
-                "${config.services.littlesnitch.package}/bin/littlesnitch --daemon --use-cap-sys-admin --no-capability-sandbox";
-            })
             ./modules/plasma.nix
             ./modules/niri.nix
             { modules.gaming.enable = true; }
