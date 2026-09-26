@@ -34,6 +34,12 @@
       # Overriding it makes the FOD hash mismatch on any clean build (e.g. CI).
     };
 
+    # Face authentication (PAM) for the Surface IR camera, see modules/sp8-ir.nix.
+    visage = {
+      url = "github:sovren-software/visage/v0.4.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -91,6 +97,7 @@
         ./hardware-configuration.nix
         ./modules/base.nix
         ./modules/sp8-cameras.nix
+        ./modules/sp8-ir.nix
         ./modules/gaming.nix
         ./modules/sops.nix
         ./modules/smb.nix
