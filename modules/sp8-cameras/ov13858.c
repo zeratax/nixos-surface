@@ -1878,7 +1878,13 @@ static int ov13858_init_controls(struct ov13858 *ov13858)
 	 */
 	if (dmi_check_system(surface_pro_8_dmi)) {
 		props.rotation = 180;
-		if (props.orientation == V4L2_FWNODE_ORIENTATION_EXTERNAL)
+		/*
+		 * Also when the fwnode has no orientation at all (seen with the
+		 * IR sensor added to ipu-bridge): without it libcamera has no
+		 * Location and apps show "ov13858" instead of the back camera.
+		 */
+		if (props.orientation == V4L2_FWNODE_ORIENTATION_EXTERNAL ||
+		    props.orientation == V4L2_FWNODE_PROPERTY_UNSET)
 			props.orientation = V4L2_FWNODE_ORIENTATION_BACK;
 		dev_info(ov13858->dev,
 			 "Surface Pro 8: rotation=180 для заднего модуля\n");
