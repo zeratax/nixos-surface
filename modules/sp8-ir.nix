@@ -2,16 +2,21 @@
 #
 # Kernel side is linux-surface/kernel PR #169 (petm5, "st-vd55g: Genericize
 # driver and add VD55G0 support", written for the Surface Pro 9), rebased onto
-# linux-surface 6.19.8 in sp8-cameras/ir-6.19.8.patch. That patch is the whole
-# diff against vanilla 6.19.8 for the touched directories, so it also carries
-# linux-surface's own camera hunks there. Only the affected modules are
-# rebuilt out of tree and installed under updates/:
-# - vd55g: new sensor driver (VD55G0 register map, firmware patch upload)
+# vanilla 7.1.3 in sp8-cameras/ir-7.1.patch. That patch is the whole diff
+# against vanilla 7.1.3 for the touched directories, so it also carries
+# linux-surface 6.19's camera hunks there (Surface Pro 8 front-rotation and SP9
+# ipu-bridge entries, int3472 GPIO type 0x08 rail, tps68470 LED cell and I2C
+# daisy chain); 7.1 already has the int3472 DOVDD (0x10) rail. Only the
+# affected modules are rebuilt out of tree and installed under updates/:
+# - vd55g: new sensor driver (VD55G0 register map, firmware patch upload);
+#   registers with v4l2_async_register_subdev_sensor() so the stock videodev
+#   acquires its int3472 privacy LED (linux-surface did that in v4l2-async)
 # - ipu-bridge: SMO55F0 entry, at 420 MHz instead of the PR's 380 (the
 #   Windows driver programs 840 Mbit/s; fildunsky/linux-surface-pro8-cameras)
 # - intel-ipu6-isys: PM QoS 300 -> 50 and MIN_WIDTH 2 -> 392 (without them
 #   frames tear mid-line with HW_REPORTED_STR2MMIO)
-# - intel_skl_int3472_discrete: SMO55F0 supplies vcore/vddio/vana
+# - intel_skl_int3472_discrete: SMO55F0 supplies vcore/vddio/vana (fits since
+#   7.0 raised GPIO_SUPPLY_NAME_LENGTH to 6)
 #
 # Userspace: a bridge (sp8-cameras/surface-ir-bridge) turns the 10-bit IR
 # stream into a YUYV v4l2loopback node, powering the sensor (and its privacy
@@ -45,7 +50,7 @@
       runHook postUnpack
     '';
 
-    patches = [./sp8-cameras/ir-6.19.8.patch];
+    patches = [./sp8-cameras/ir-7.1.patch];
 
     nativeBuildInputs = kernel.moduleBuildDependencies;
 
@@ -57,18 +62,6 @@
       cp drivers/media/pci/intel/ipu-bridge.c bridge/
       echo 'obj-m += ipu-bridge.o' > bridge/Kbuild
 
-      # 6.19 caps int3472 supply names at 4 chars + NUL, too short for the
-      # VD55G0's "vcore"/"vddio" (probe fails with E2BIG and the IR sensor gets
-      # no power); mainline 7.0 raised it to 6. The constant sizes a field of
-      # struct int3472_discrete_device, which only the discrete module's own
-      # objects use, so raise it in a module-local copy of the shared header.
-      ( cd drivers/platform/x86/intel/int3472
-        sed 's/^#define GPIO_SUPPLY_NAME_LENGTH\t*5$/#define GPIO_SUPPLY_NAME_LENGTH\t\t\t\t6/' \
-          ${kernel.dev}/lib/modules/${kernel.modDirVersion}/source/include/linux/platform_data/x86/int3472.h \
-          > int3472-sp8.h
-        grep -q 'GPIO_SUPPLY_NAME_LENGTH.*6$' int3472-sp8.h
-        sed -i 's|<linux/platform_data/x86/int3472.h>|"int3472-sp8.h"|' \
-          discrete.c discrete_quirks.c clk_and_regulator.c led.c )
       for d in vd55g bridge drivers/media/pci/intel/ipu6 drivers/platform/x86/intel/int3472; do
         make ${makeFlags} -C ${kbuild} M=$PWD/$d modules
       done
