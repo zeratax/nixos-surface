@@ -97,6 +97,7 @@
         ./hardware-configuration.nix
         ./modules/base.nix
         ./modules/sp8-cameras.nix
+        ./modules/surface-modules.nix
         ./modules/sp8-ir.nix
         ./modules/gaming.nix
         ./modules/sops.nix
