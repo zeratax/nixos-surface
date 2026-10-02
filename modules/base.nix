@@ -117,6 +117,13 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
+    # Don't flip BT headsets to HSP/HFP when an app opens a mic: input is the
+    # built-in mic, and HFP drops output to mono mSBC.
+    wireplumber.extraConfig."11-bluetooth-no-autoswitch" = {
+      "wireplumber.settings" = {
+        "bluetooth.autoswitch-to-headset-profile" = false;
+      };
+    };
   };
 
   services.pulseaudio.enable = false;
