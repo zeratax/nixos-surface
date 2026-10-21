@@ -30,8 +30,6 @@
     kdePackages.gwenview
     kdePackages.okular
     kdePackages.filelight
-    maliit-keyboard
-    maliit-framework
     appmenu-glib-translator
   ];
 
