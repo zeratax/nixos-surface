@@ -52,7 +52,12 @@
   # SERVICES
   # ===========================================================================
 
-  services.gnome.gnome-keyring.enable = true;
+  # KeePassXC is the Secret Service provider in niri and Plasma (agent-kp, gh).
+  # gnome-keyring's PAM login hook would start it in every session and take
+  # org.freedesktop.secrets first; niri-flake enables it, hence mkForce.
+  services.gnome.gnome-keyring.enable = lib.mkForce false;
+  # Defaults to gnome-keyring.enable; it's SSH_AUTH_SOCK.
+  services.gnome.gcr-ssh-agent.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
