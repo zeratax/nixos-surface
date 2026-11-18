@@ -79,6 +79,7 @@
       # gnome.portal advertises FileChooser but only serves it under GNOME Shell.
       # Route it to the KDE backend so Dolphin's SMB / KIO setup is reused.
       "org.freedesktop.impl.portal.FileChooser" = "kde";
+      "org.freedesktop.impl.portal.Secret" = "kp-portal";
     };
   };
 }

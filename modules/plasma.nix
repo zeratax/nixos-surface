@@ -5,6 +5,8 @@
   lib,
   ...
 }: {
+  imports = [./kp-portal];
+
   services.desktopManager.plasma6.enable = true;
 
   services.displayManager.plasma-login-manager = {
@@ -18,6 +20,15 @@
       pkgs.kdePackages.xdg-desktop-portal-kde
       pkgs.xdg-desktop-portal-gtk
     ];
+    # Secret portal (Chromium/Electron apps' encryption key) from KeePassXC,
+    # via ./kp-portal. KDE's own one lives in ksecretd, which is off since
+    # kwalletd6 stores into KeePassXC (dotfiles kwalletrc). This file replaces
+    # Plasma's kde-portals.conf, so it repeats its lines.
+    config.kde = {
+      default = [ "kde" ];
+      "org.freedesktop.impl.portal.Settings" = [ "kde" "gtk" ];
+      "org.freedesktop.impl.portal.Secret" = [ "kp-portal" ];
+    };
   };
 
   environment.systemPackages = with pkgs; [
