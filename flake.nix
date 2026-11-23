@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # KeePassXC for modules/keepassxc-unlock, which hands the master password
+    # only to this exact binary. Locked to the dotfiles flake's nixpkgs
+    # revision, so it is the same build home-manager installs.
+    nixpkgs-keepassxc.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
@@ -103,6 +107,7 @@
         ./modules/gaming.nix
         ./modules/sops.nix
         ./modules/smb.nix
+        ./modules/keepassxc-unlock
       ];
     in
     {
