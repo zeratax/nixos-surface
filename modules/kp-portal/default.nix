@@ -1,12 +1,23 @@
 # Secret portal backend on top of KeePassXC (see kp-portal.py). Chromium and
 # Electron apps (Claude desktop, Signal) get their encryption key from the
 # Secret portal; this serves it from KeePassXC over one long-lived connection.
-{pkgs, ...}: let
+# It runs under its own compiled parent (dotfiles pkgs/kp-launch), so
+# KeePassXC can remember it as "python3 started by kp-portal-launch".
+{
+  inputs,
+  pkgs,
+  ...
+}: let
   name = "org.freedesktop.impl.portal.desktop.kpportal";
   bin = pkgs.writers.writePython3Bin "kp-portal" {
     libraries = [pkgs.python3Packages.secretstorage];
     flakeIgnore = ["E501"];
   } (builtins.readFile ./kp-portal.py);
+  launch = import "${inputs.dotfiles}/pkgs/kp-launch" {
+    inherit pkgs;
+    name = "kp-portal-launch";
+    argv = ["${bin}/bin/kp-portal"];
+  };
   kp-portal = pkgs.runCommand "kp-portal" {} ''
     mkdir -p $out/share/xdg-desktop-portal/portals $out/share/dbus-1/services
     ln -s ${bin}/bin $out/bin
@@ -31,7 +42,7 @@ in {
     serviceConfig = {
       Type = "dbus";
       BusName = name;
-      ExecStart = "${bin}/bin/kp-portal";
+      ExecStart = "${launch}/bin/kp-portal-launch";
       Restart = "on-failure";
     };
   };

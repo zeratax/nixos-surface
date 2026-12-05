@@ -6,8 +6,14 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # KeePassXC for modules/keepassxc-unlock, which hands the master password
     # only to this exact binary. Locked to the dotfiles flake's nixpkgs
-    # revision, so it is the same build home-manager installs.
+    # revision and patched by dotfiles' patches/keepassxc.nix, so it is the
+    # same build home-manager installs. Bump both together.
     nixpkgs-keepassxc.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # dotfiles' source, for that patch and pkgs/kp-launch (kp-portal)
+    dotfiles = {
+      url = "github:zeratax/dotfiles/nixos";
+      flake = false;
+    };
 
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";

@@ -24,8 +24,11 @@
   credential = "/etc/credstore.encrypted/keepassxc-pws";
   state = "/run/keepassxc-unlock";
   home = config.users.users.${user}.home;
-  # the only binary the password is sent to (flake.nix: nixpkgs-keepassxc)
-  keepassxc = inputs.nixpkgs-keepassxc.legacyPackages.${pkgs.stdenv.hostPlatform.system}.keepassxc;
+  # the only binary the password is sent to (flake.nix: nixpkgs-keepassxc
+  # and dotfiles)
+  keepassxc =
+    import "${inputs.dotfiles}/patches/keepassxc.nix"
+    inputs.nixpkgs-keepassxc.legacyPackages.${pkgs.stdenv.hostPlatform.system}.keepassxc;
 
   server = pkgs.writers.writePython3 "keepassxc-unlock" {
     flakeIgnore = ["E501"];
