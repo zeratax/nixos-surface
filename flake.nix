@@ -109,6 +109,7 @@
         ./modules/sp8-cameras.nix
         ./modules/surface-modules.nix
         ./modules/pl4.nix
+        ./modules/sleep-sshfs.nix
         ./modules/sp8-ir.nix
         ./modules/gaming.nix
         ./modules/sops.nix
