@@ -102,11 +102,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796495694,
-        "narHash": "sha256-Laon8Bqrot7Q4o7MG4wOz/K4MN4T0D5sIbGKEfciiFo=",
+        "lastModified": 1798302824,
+        "narHash": "sha256-EFyPYz7jER8iNDfsNpoe6ZKtyelye829dDllYqjGbzY=",
         "owner": "zeratax",
         "repo": "dotfiles",
-        "rev": "357700d107f470f1487dddb71d3c95c037484c8b",
+        "rev": "54cad28bc0dbea6ba0c7e812915a28ec8383ed5b",
         "type": "github"
       },
       "original": {
@@ -445,11 +445,11 @@
     },
     "nixpkgs-keepassxc": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
